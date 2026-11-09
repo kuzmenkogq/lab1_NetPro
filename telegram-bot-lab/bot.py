@@ -24,8 +24,8 @@ logging.basicConfig(
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
-FIRST_MENU = "<b>Меню 1</b>\n\nГарне меню з блискучою інлайн-кнопкою."
-SECOND_MENU = "<b>Меню 2</b>\n\nЩе краще меню з ще більшою кількістю блискучих кнопок."
+FIRST_MENU = "<b>Меню 1</b>\n\nГарне меню"
+SECOND_MENU = "<b>Меню 2</b>\n\nЩе краще меню"
 
 NEXT_BUTTON = "Next"
 BACK_BUTTON = "Back"
@@ -64,13 +64,13 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
 async def scream(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Вмикає режим крику для поточного чату."""
     context.chat_data[SCREAMING_KEY] = True
-    await update.message.reply_text("ТЕПЕР Я КРИЧУ! 📢")
+    await update.message.reply_text("ТЕПЕР Я КРИЧУ!")
 
 
 async def whisper(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Вимикає режим крику для поточного чату."""
     context.chat_data[SCREAMING_KEY] = False
-    await update.message.reply_text("тепер я шепочу... 🤫")
+    await update.message.reply_text("тепер я шепочу...")
 
 
 async def menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -115,7 +115,7 @@ async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def post_init(application: Application) -> None:
-    """Реєструє список команд, щоб вони з'явилися в меню Telegram-клієнта."""
+    """Реєструє список команд, щоб вони з'явилися в меню Telegram-клієнта"""
     await application.bot.set_my_commands(
         [
             BotCommand("menu", "Показати інлайн-меню"),
